@@ -596,7 +596,7 @@ html.dark .icon-moon {
 }
 
 /* Experience timeline: dates are the left axis */
-.hero .timeline {
+.hero .projects {
     margin-top: 3.5rem;
 }
 
@@ -779,6 +779,23 @@ html.dark .icon-moon {
     font-weight: 600;
     line-height: 1.5;
     white-space: nowrap;
+}
+
+.project__role {
+    margin: .75rem 0 0;
+    max-width: 60ch;
+    font-size: .9375rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+}
+
+.project__role strong {
+    font-weight: 600;
+    color: var(--accent-ink);
+}
+
+.project__role + .project__desc {
+    margin-top: .5rem;
 }
 
 .project__desc {
