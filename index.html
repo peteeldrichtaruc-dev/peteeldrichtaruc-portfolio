@@ -1,695 +1,1037 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="color-scheme" content="light dark" />
+		<meta name="theme-color" content="#FFFFFF" />
 
-<head>
-	<meta charset="UTF-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<meta name="color-scheme" content="light dark">
-	<meta name="theme-color" content="#FFFFFF">
+		<!-- Dark Mode Prevention Flash Script -->
+		<script>
+			(function () {
+				document.documentElement.classList.add("js");
+				var stored = null;
+				try {
+					stored = localStorage.getItem("color-theme");
+				} catch (e) {}
+				var prefersDark = window.matchMedia(
+					"(prefers-color-scheme: dark)",
+				).matches;
+				if (stored === "dark" || (stored === null && prefersDark)) {
+					document.documentElement.classList.add("dark");
+					var m = document.querySelector('meta[name="theme-color"]');
+					if (m) m.setAttribute("content", "#121B27");
+				} else {
+					document.documentElement.classList.remove("dark");
+				}
+			})();
+		</script>
 
-	<!-- Dark Mode Prevention Flash Script -->
-	<script>
-		(function () {
-			document.documentElement.classList.add('js');
-			var stored = null;
-			try { stored = localStorage.getItem('color-theme'); } catch (e) { }
-			var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-			if (stored === 'dark' || (stored === null && prefersDark)) {
-				document.documentElement.classList.add('dark');
-				var m = document.querySelector('meta[name="theme-color"]');
-				if (m) m.setAttribute('content', '#121B27');
-			} else {
-				document.documentElement.classList.remove('dark');
+		<!-- Primary Indexing SEO -->
+		<title>Pete Eldrich Taruc | Full-Stack Engineer</title>
+		<meta
+			name="description"
+			content="Pete Eldrich Taruc: Full-Stack Engineer with 5+ years building maintainable, secure, and stable software."
+		/>
+		<meta
+			name="keywords"
+			content="Pete Eldrich Taruc, Pete Taruc, Full-Stack Engineer, Laravel Developer, Vue.js Developer, TypeScript, Docker, Web Developer Philippines, Cagayan de Oro"
+		/>
+		<meta name="author" content="Pete Eldrich Taruc" />
+		<meta name="robots" content="index, follow, max-image-preview:large" />
+
+		<!-- Open Graph / LinkedIn & Social Previews -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://peteeldrichtaruc.dev/" />
+		<meta
+			property="og:title"
+			content="Pete Eldrich Taruc | Full-Stack Engineer"
+		/>
+		<meta
+			property="og:description"
+			content="Full-Stack Engineer who owns the whole pipeline: maintainable project structure through secure, stable deployment."
+		/>
+		<meta
+			property="og:image"
+			content="https://peteeldrichtaruc.dev/screenshots/arkila/Arkila-landing.png"
+		/>
+		<meta
+			property="og:image:alt"
+			content="Pete Eldrich Taruc portfolio: featured Arkila web application screenshot"
+		/>
+		<meta property="og:site_name" content="Pete Eldrich Taruc" />
+		<meta property="og:locale" content="en_US" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta
+			name="twitter:title"
+			content="Pete Eldrich Taruc | Full-Stack Engineer"
+		/>
+		<meta
+			name="twitter:description"
+			content="Full-Stack Engineer who owns the whole pipeline: maintainable project structure through secure, stable deployment."
+		/>
+		<meta
+			name="twitter:image"
+			content="https://peteeldrichtaruc.dev/screenshots/arkila/Arkila-landing.png"
+		/>
+		<meta
+			name="twitter:image:alt"
+			content="Pete Eldrich Taruc portfolio: featured Arkila web application screenshot"
+		/>
+		<link rel="canonical" href="https://peteeldrichtaruc.dev/" />
+
+		<!-- Google Search & Desktop Browser Favicon Engine -->
+		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+		<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+		<link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+
+		<!-- Mobile / Web App Integration -->
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<link rel="manifest" href="/site.webmanifest" />
+
+		<!-- Typography -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap"
+			rel="stylesheet"
+		/>
+
+		<!-- Structured Data (JSON-LD) -->
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "Person",
+				"name": "Pete Eldrich Taruc",
+				"alternateName": "Pete Taruc",
+				"jobTitle": "Full-Stack Engineer",
+				"description": "Full-Stack Engineer focused on maintainable project structure and secure, stable deployment. Uses AI tools externally for architectural brainstorming and troubleshooting while retaining complete ownership of the environment.",
+				"url": "https://peteeldrichtaruc.dev/",
+				"image": "https://peteeldrichtaruc.dev/avatar.jpg",
+				"email": "mailto:peteeldrichtaruc.dev@gmail.com",
+				"sameAs": [
+					"https://github.com/peteeldrichtaruc-dev",
+					"https://www.linkedin.com/in/pete-eldrich-taruc-5bb5a8457"
+				],
+				"address": {
+					"@type": "PostalAddress",
+					"addressLocality": "Cagayan de Oro City",
+					"addressCountry": "PH"
+				},
+				"knowsAbout": [
+					"Laravel",
+					"Vue.js",
+					"TypeScript",
+					"Docker",
+					"Inertia.js",
+					"PHP",
+					"MySQL",
+					"WordPress",
+					"Nginx",
+					"Redis",
+					"SaaS Architecture",
+					"Secure Deployment"
+				]
 			}
-		})();
-	</script>
+		</script>
+	</head>
 
-	<!-- Primary Indexing SEO -->
-	<title>Pete Eldrich Taruc | Full-Stack Engineer</title>
-	<meta name="description"
-		content="Pete Eldrich Taruc: Full-Stack Engineer with 5+ years building maintainable, secure, and stable software.">
-	<meta name="keywords"
-		content="Pete Eldrich Taruc, Pete Taruc, Full-Stack Engineer, Laravel Developer, Vue.js Developer, TypeScript, Docker, Web Developer Philippines, Cagayan de Oro">
-	<meta name="author" content="Pete Eldrich Taruc">
-	<meta name="robots" content="index, follow, max-image-preview:large">
+	<body>
+		<a class="skip" href="#main">Skip to content</a>
 
-	<!-- Open Graph / LinkedIn & Social Previews -->
-	<meta property="og:type" content="website">
-	<meta property="og:url" content="https://peteeldrichtaruc.dev/">
-	<meta property="og:title" content="Pete Eldrich Taruc | Full-Stack Engineer">
-	<meta property="og:description"
-		content="Full-Stack Engineer who owns the whole pipeline: maintainable project structure through secure, stable deployment.">
-	<meta property="og:image" content="https://peteeldrichtaruc.dev/screenshots/arkila/Arkila-landing.png">
-	<meta property="og:image:alt" content="Pete Eldrich Taruc portfolio: featured Arkila web application screenshot">
-	<meta property="og:site_name" content="Pete Eldrich Taruc">
-	<meta property="og:locale" content="en_US">
-	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:title" content="Pete Eldrich Taruc | Full-Stack Engineer">
-	<meta name="twitter:description"
-		content="Full-Stack Engineer who owns the whole pipeline: maintainable project structure through secure, stable deployment.">
-	<meta name="twitter:image" content="https://peteeldrichtaruc.dev/screenshots/arkila/Arkila-landing.png">
-	<meta name="twitter:image:alt" content="Pete Eldrich Taruc portfolio: featured Arkila web application screenshot">
-	<link rel="canonical" href="https://peteeldrichtaruc.dev/">
-
-	<!-- Google Search & Desktop Browser Favicon Engine -->
-	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-	<link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
-
-	<!-- Mobile / Web App Integration -->
-	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-	<link rel="manifest" href="/site.webmanifest">
-
-	<!-- Typography -->
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link
-		href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap"
-		rel="stylesheet">
-
-	<!-- Structured Data (JSON-LD) -->
-	<script type="application/ld+json">
-	{
-		"@context": "https://schema.org",
-		"@type": "Person",
-		"name": "Pete Eldrich Taruc",
-		"alternateName": "Pete Taruc",
-		"jobTitle": "Full-Stack Engineer",
-		"description": "Full-Stack Engineer focused on maintainable project structure and secure, stable deployment. Uses AI tools externally for architectural brainstorming and troubleshooting while retaining complete ownership of the environment.",
-		"url": "https://peteeldrichtaruc.dev/",
-		"image": "https://peteeldrichtaruc.dev/avatar.jpg",
-		"email": "mailto:peteeldrichtaruc.dev@gmail.com",
-		"sameAs": [
-			"https://github.com/peteeldrichtaruc-dev",
-			"https://www.linkedin.com/in/pete-eldrich-taruc-5bb5a8457"
-		],
-		"address": {
-			"@type": "PostalAddress",
-			"addressLocality": "Cagayan de Oro City",
-			"addressCountry": "PH"
-		},
-		"knowsAbout": [
-			"Laravel",
-			"Vue.js",
-			"TypeScript",
-			"Docker",
-			"Inertia.js",
-			"PHP",
-			"MySQL",
-			"WordPress",
-			"Nginx",
-			"Redis",
-			"SaaS Architecture",
-			"Secure Deployment"
-		]
-	}
-	</script>
-</head>
-
-<body>
-	<a class="skip" href="#main">Skip to content</a>
-
-	<div class="site">
-
-		<!-- LEFT COLUMN: Sticky identity rail -->
-		<aside class="rail">
-			<div class="rail__top">
-
-				<!-- Theme Toggle -->
-				<button id="themeToggleBtn" class="theme-toggle" type="button" aria-label="Toggle Dark Mode"
-					aria-pressed="false">
-					<!-- Sun icon (shows in dark mode) -->
-					<svg id="themeToggleSunIcon" class="icon-sun" fill="currentColor" viewBox="0 0 20 20"
-						aria-hidden="true">
-						<path
-							d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z"
-							fill-rule="evenodd" clip-rule="evenodd"></path>
-					</svg>
-					<!-- Moon icon (shows in light mode) -->
-					<svg id="themeToggleMoonIcon" class="icon-moon" fill="currentColor" viewBox="0 0 20 20"
-						aria-hidden="true">
-						<path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-					</svg>
-				</button>
-			</div>
-
-			<!-- Profile -->
-			<div class="identity">
-				<img class="identity__photo" src="/avatar.jpg" alt="Pete Eldrich Taruc" width="144" height="144"
-					fetchpriority="high" decoding="async" />
-				<div>
-					<h1>Pete Eldrich Taruc</h1>
-					<p class="identity__role">Full-Stack Engineer</p>
-					<p class="identity__loc">Cagayan de Oro City, Philippines</p>
-				</div>
-			</div>
-
-			<p class="rail__bio">
-				Full-stack engineer with 5+ years of experience. I build web and mobile apps from start to finish, and I use AI with code review and tests to ship fast and safe.
-			</p>
-
-			<!-- Quick Links -->
-			<ul class="contact-links">
-				<li>
-					<a href="mailto:peteeldrichtaruc.dev@gmail.com" aria-label="Email peteeldrichtaruc.dev@gmail.com">
-						<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-								d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+		<div class="site">
+			<!-- LEFT COLUMN: Sticky identity rail -->
+			<aside class="rail">
+				<div class="rail__top">
+					<!-- Theme Toggle -->
+					<button
+						id="themeToggleBtn"
+						class="theme-toggle"
+						type="button"
+						aria-label="Toggle Dark Mode"
+						aria-pressed="false"
+					>
+						<!-- Sun icon (shows in dark mode) -->
+						<svg
+							id="themeToggleSunIcon"
+							class="icon-sun"
+							fill="currentColor"
+							viewBox="0 0 20 20"
+							aria-hidden="true"
+						>
+							<path
+								d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z"
+								fill-rule="evenodd"
+								clip-rule="evenodd"
+							></path>
 						</svg>
-						Email
-					</a>
-				</li>
-				<li>
-					<a href="https://github.com/peteeldrichtaruc-dev" target="_blank" rel="noopener noreferrer">
-						<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" /></svg>
-						GitHub
-					</a>
-				</li>
-				<li>
-					<a href="https://www.linkedin.com/in/pete-eldrich-taruc-5bb5a8457" target="_blank" rel="noopener noreferrer">
-						<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>
-						LinkedIn
-					</a>
-				</li>
-			</ul>
-
-			<!-- Section Navigation -->
-			<nav class="nav" aria-label="Sections">
-				<a href="#projects" aria-current="location">01. Projects</a>
-				<a href="#experience">02. Experience</a>
-				<a href="#techStack">03. Tech Stack</a>
-				<a href="#certifications">04. Certifications</a>
-				<a href="#contact">05. Contact</a>
-			</nav>
-
-			<!-- CTA Buttons -->
-			<div class="rail__cta">
-				<a class="btn btn--primary" href="/resume/Pete Eldrich Taruc Resume.pdf" target="_blank"
-					rel="noopener noreferrer">View Resume</a>
-				<a class="btn btn--ghost" href="#contact">Get in Touch</a>
-			</div>
-		</aside>
-
-		<!-- RIGHT COLUMN: Main content stream -->
-		<main class="stream" id="main">
-
-			<!-- 1. Featured Projects -->
-			<section id="projects" class="hero" aria-labelledby="projects-title">
-				<p class="eyebrow" data-reveal>Portfolio</p>
-				<h2 id="projects-title" data-reveal>Featured Projects</h2>
-
-				<div class="projects">
-					<!-- Gooditems -->
-					<article class="project" data-reveal>
-						<div class="project__shot">
-							<img src="/screenshots/gooditems/Gooditems-landing.png" alt="Gooditems marketplace home page"
-								width="1887" height="877" loading="lazy" decoding="async" />
-						</div>
-						<p class="project__note">Live demo with AI-generated sample stalls and products, shown with AI-made illustrations. Payments run in the PayMongo sandbox, so no real money is taken.</p>
-						<div class="project__head">
-							<h3>Gooditems</h3>
-							<span class="tag">Web Application</span>
-						</div>
-						<p class="project__role"><strong>Creator &amp; Developer</strong> &middot; Personal project, designed and built solo from start to finish.</p>
-						<p class="project__desc">
-							An online weekend market for independent Filipino stalls, each one checked before it opens.
-							Shoppers fill one basket from many stalls and pay once, by GCash, Maya, card or cash on delivery, while sellers get simple tools to run their own stall.
-						</p>
-						<ul class="chips">
-							<li class="chip">Laravel</li>
-							<li class="chip">Vue</li>
-							<li class="chip">Inertia.js</li>
-							<li class="chip">TypeScript</li>
-							<li class="chip">Tailwind CSS</li>
-							<li class="chip">MySQL</li>
-							<li class="chip">PayMongo</li>
-							<li class="chip">Docker</li>
-						</ul>
-						<div class="project__links">
-							<a class="link" href="https://gooditems.13-210-156-87.sslip.io" target="_blank" rel="noopener noreferrer">Try the live demo
-								&rarr;</a>
-						</div>
-					</article>
-
-					<!-- Arkila -->
-					<article class="project" data-reveal>
-						<div class="project__shot">
-							<img src="/screenshots/arkila/Arkila-landing.png" alt="Arkila Platform Screenshot"
-								loading="lazy" decoding="async" />
-						</div>
-						<p class="project__note">Live demo with AI-generated rental shops and vehicles. Shop images are stock photos, and the motorcycle and car images are AI-generated.</p>
-						<div class="project__head">
-							<h3>Arkila</h3>
-							<span class="tag">Web Application</span>
-						</div>
-						<p class="project__role"><strong>Creator &amp; Developer</strong> &middot; Personal project, designed and built solo from start to finish.</p>
-						<p class="project__desc">
-							A vehicle rental directory connecting tourists directly with verified local shops that also comes up with permanent listing one-time vehicle slot purchases. Zero commission, direct owner contact.						
-						</p>
-						<ul class="chips">
-							<li class="chip">WordPress</li>
-							<li class="chip">Tailwind CSS</li>
-							<li class="chip">MariaDB</li>
-							<li class="chip">Docker</li>
-							<li class="chip">AI Integrations</li>
-							<li class="chip">Twilio</li>
-							<li class="chip">PayMongo</li>
-							<li class="chip">Make</li>
-						</ul>
-						<div class="project__links">
-							<a class="link" href="https://arkila.3-107-136-175.sslip.io" target="_blank" rel="noopener noreferrer">Try the live demo
-								&rarr;</a>
-						</div>
-					</article>
-
-					<!-- Booknice -->
-					<article class="project" data-reveal>
-						<div class="project__shot">
-							<img src="/screenshots/booknice/Booknice-landing.png" alt="Booknice Platform Screenshot"
-								loading="lazy" decoding="async" />
-						</div>
-						<div class="project__phones">
-							<img src="/screenshots/booknice/Booknice-app-library.png" alt="Booknice Android app: the reader's library"
-								loading="lazy" decoding="async" />
-							<img src="/screenshots/booknice/Booknice-app-reader.png" alt="Booknice Android app: reading a book"
-								loading="lazy" decoding="async" />
-						</div>
-						<p class="project__note">Live demo with AI-generated sample books. Payments run in Stripe test mode, so no real money is taken. Accounts are created without email verification.</p>
-						<div class="project__head">
-							<h3>Booknice</h3>
-							<span class="tag">Web &amp; Mobile Application</span>
-						</div>
-						<p class="project__role"><strong>Creator &amp; Developer</strong> &middot; Personal project, designed and built solo from start to finish.</p>
-						<p class="project__desc">
-							A self-publishing platform for authors where they can upload a manuscript, get EPUB and PDF built and reviewed by staff, and sell it directly. 
-							Readers can view the book with a free in-browser sample and keep every purchase in their own library. 
-							The platform also provides free ISBN from a pool managed by staff 
-							and an Android app that lets readers keep their library for offline reading, while authors and editors follow their books, earnings and review queue with push notifications.
-						</p>
-						<ul class="chips">
-							<li class="chip">Spring Boot</li>
-							<li class="chip">Angular</li>
-							<li class="chip">React Native</li>
-							<li class="chip">Expo</li>
-							<li class="chip">TypeScript</li>
-							<li class="chip">PostgreSQL</li>
-							<li class="chip">Docker</li>
-							<li class="chip">Tailwind CSS</li>
-							<li class="chip">Firebase</li>
-							<li class="chip">Playwright</li>
-						</ul>
-						<div class="project__links">
-							<a class="link" href="https://booknice.13-210-61-110.sslip.io" target="_blank" rel="noopener noreferrer">Try the live demo
-								&rarr;</a>
-						</div>
-					</article>
-
-					<!-- QuoteWorx -->
-					<article class="project" data-reveal>
-						<div class="project__shot">
-							<img src="/screenshots/quoteworx/QuoteWorx-landing.png" alt="QuoteWorx Platform Screenshot"
-								loading="lazy" decoding="async" />
-						</div>
-						<div class="project__head">
-							<h3>QuoteWorx</h3>
-							<span class="tag">Web &amp; Mobile Application</span>
-						</div>
-						<p class="project__role"><strong>Web Developer</strong> &middot; Built the web app from end-to-end with the given wireframes.</p>
-						<p class="project__desc">
-							A streamlined web dashboard and mobile application helping sales teams generate
-							quotes, manage client information, and receive instant notifications.
-						</p>
-						<ul class="chips">
-							<li class="chip">Laravel</li>
-							<li class="chip">Vue</li>
-							<li class="chip">Tailwind CSS</li>
-							<li class="chip">MySQL</li>
-						</ul>
-						<a class="link" href="https://www.quoteworx.com" target="_blank" rel="noopener noreferrer">Visit
-							Website &rarr;</a>
-					</article>
-
-					<!-- Bookd -->
-					<article class="project" data-reveal>
-						<div class="project__shot">
-							<img src="/screenshots/bookd/Bookd-landing.png" alt="Bookd App Screenshot" loading="lazy"
-								decoding="async" />
-						</div>
-						<div class="project__head">
-							<h3>Bookd</h3>
-							<span class="tag">Web Application</span>
-						</div>
-						<p class="project__role"><strong>Frontend Contributor</strong> &middot; Built interactive frontend views and integrated REST APIs to handle real-time data updates.</p>
-						<p class="project__desc">
-							An online schedule management platform enabling clients and businesses to manage
-							appointments, operational calendars, and client bookings seamlessly.
-						</p>
-						<ul class="chips">
-							<li class="chip">CodeIgniter</li>
-							<li class="chip">Angular.js</li>
-							<li class="chip">Bootstrap</li>
-							<li class="chip">MySQL</li>
-						</ul>
-						<a class="link" href="https://www.bookd.online" target="_blank" rel="noopener noreferrer">Visit
-							Website &rarr;</a>
-					</article>
+						<!-- Moon icon (shows in light mode) -->
+						<svg
+							id="themeToggleMoonIcon"
+							class="icon-moon"
+							fill="currentColor"
+							viewBox="0 0 20 20"
+							aria-hidden="true"
+						>
+							<path
+								d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"
+							></path>
+						</svg>
+					</button>
 				</div>
-			</section>
 
-			<!-- 2. Professional Experience -->
-			<section id="experience" class="section" aria-labelledby="experience-title">
-				<p class="eyebrow" data-reveal>Career Timeline</p>
-				<h2 id="experience-title" data-reveal>Work Experience</h2>
-
-				<ol class="timeline">
-					<!-- eFox Solutions Inc. -->
-					<li class="job" data-reveal>
-						<div class="job__date">Mar 2024 – Jul 2026</div>
-						<div class="job__body">
-							<h3>Full Stack Developer <span class="job__co">at eFox Solutions Inc.</span></h3>
-							<ul>
-								<li>Maintained and improved internal web applications for core business operations.</li>
-								<li>Developed, deployed, and maintained WordPress applications for business clients.</li>
-								<li>Hardened cPanel hosting for client WordPress sites using security plugins and correct 
-									file permissions, and set up a standard deployment process that stopped recurring random site breakage.</li>
-							</ul>
-						</div>
-					</li>
-
-					<!-- Questronix Corporation -->
-					<li class="job" data-reveal>
-						<div class="job__date">Sep 2022 – Mar 2024</div>
-						<div class="job__body">
-							<h3>Full Stack Developer <span class="job__co">at Questronix Corporation</span></h3>
-							<ul>
-								<li>Diagnosed and fixed bugs in internal web applications.</li>
-								<li>Developed new features for both internal and external web applications.</li>
-								<li>Collaborated with the tech lead and other software engineers developing internal SaaS applications.</li>
-							</ul>
-						</div>
-					</li>
-
-					<!-- LPM Software -->
-					<li class="job" data-reveal>
-						<div class="job__date">Nov 2021 – Jul 2022</div>
-						<div class="job__body">
-							<h3>Web Developer <span class="job__co">at LPM Software</span></h3>
-							<ul>
-								<li>Rebuilt an existing web application on a new framework, learning the framework on the job.</li>
-								<li>Collaborated with other developers and performed code reviews.</li>
-							</ul>
-						</div>
-					</li>
-
-					<!-- T22 Media LLC -->
-					<li class="job" data-reveal>
-						<div class="job__date">Mar 2020 – Oct 2020</div>
-						<div class="job__body">
-							<h3>Web Developer <span class="job__co">at T22 Media LLC</span></h3>
-							<ul>
-								<li>Developed web application from frontend to backend.</li>
-								<li>Collaborated with other developers on developing more features.</li>
-							</ul>
-						</div>
-					</li>
-
-					<!-- Cloud Sea Media Group -->
-					<li class="job" data-reveal>
-						<div class="job__date">Sep 2016 – Aug 2017</div>
-						<div class="job__body">
-							<h3>Frontend Developer <span class="job__co">at Cloud Sea Media Group</span></h3>
-							<ul>
-								<li>Developed features on the frontend side.</li>
-								<li>Collaborated with other developers following best practices and maintaining high standards.</li>
-							</ul>
-						</div>
-					</li>
-
-					<!-- Winged Media -->
-					<li class="job" data-reveal>
-						<div class="job__date">Sep 2016 – Nov 2016</div>
-						<div class="job__body">
-							<h3>Junior Web Developer <span class="job__co">at Winged Media</span></h3>
-							<ul>
-								<li>Developed features on existing web applications.</li>
-							</ul>
-						</div>
-					</li>
-				</ol>
-			</section>
-
-			<!-- 3. Technical Stack & Capabilities -->
-			<section id="techStack" class="section" aria-labelledby="stack-title">
-				<p class="eyebrow" data-reveal>Capabilities</p>
-				<h2 id="stack-title" data-reveal>Technical Stack</h2>
-
-				<div class="stack">
-					<!-- Backend Architecture -->
-					<div class="stack__row" data-reveal>
-						<h3>Backend &amp; APIs</h3>
-						<ul class="chips">
-							<li class="chip">PHP</li>
-							<li class="chip">Java</li>
-							<li class="chip">Laravel</li>
-							<li class="chip">CodeIgniter</li>
-							<li class="chip">Spring Boot</li>
-							<li class="chip">Express JS</li>
-							<li class="chip">MySQL</li>
-							<li class="chip">PostgreSQL</li>
-							<li class="chip">Redis</li>
-							<li class="chip">WordPress</li>
-						</ul>
-					</div>
-
-					<!-- Frontend Development -->
-					<div class="stack__row" data-reveal>
-						<h3>Frontend &amp; UI</h3>
-						<ul class="chips">
-							<li class="chip">Vue</li>
-							<li class="chip">React</li>
-							<li class="chip">React Native</li>
-							<li class="chip">Expo</li>
-							<li class="chip">Angular</li>
-							<li class="chip">Inertia.js</li>
-							<li class="chip">TypeScript</li>
-							<li class="chip">Tailwind CSS</li>
-							<li class="chip">Vite</li>
-							<li class="chip">NPM</li>
-							<li class="chip">JavaScript</li>
-							<li class="chip">jQuery</li>
-							<li class="chip">Bootstrap</li>
-							<li class="chip">Vuetify</li>
-							<li class="chip">SEO</li>
-						</ul>
-					</div>
-
-					<!-- DevOps & Cloud Deployment -->
-					<div class="stack__row" data-reveal>
-						<h3>DevOps &amp; Cloud</h3>
-						<ul class="chips">
-							<li class="chip">Docker</li>
-							<li class="chip">AWS</li>
-							<li class="chip">Cloudflare</li>
-							<li class="chip">DigitalOcean</li>
-							<li class="chip">Nginx</li>
-							<li class="chip">Apache</li>
-							<li class="chip">Linux</li>
-							<li class="chip">cPanel</li>
-							<li class="chip">phpMyAdmin</li>
-							<li class="chip">Github Actions</li>
-							<li class="chip">CI/CD</li>
-						</ul>
-					</div>
-
-					<!-- Workflow, AI & Engineering Practices -->
-					<div class="stack__row" data-reveal>
-						<h3>Workflow, AI &amp; Practices</h3>
-						<ul class="chips">
-							<li class="chip">Code Review</li>
-							<li class="chip">Refactoring</li>
-							<li class="chip">Defensive Programming</li>
-							<li class="chip">Gemini</li>
-							<li class="chip">ChatGPT</li>
-							<li class="chip">Claude</li>
-							<li class="chip">Git</li>
-							<li class="chip">GitHub</li>
-							<li class="chip">GitLab</li>
-							<li class="chip">Postman</li>
-							<li class="chip">JSON</li>
-						</ul>
+				<!-- Profile -->
+				<div class="identity">
+					<img
+						class="identity__photo"
+						src="/avatar.jpg"
+						alt="Pete Eldrich Taruc"
+						width="144"
+						height="144"
+						fetchpriority="high"
+						decoding="async"
+					/>
+					<div>
+						<h1>Pete Eldrich Taruc</h1>
+						<p class="identity__role">Full-Stack Engineer</p>
+						<p class="identity__loc">Cagayan de Oro City, Philippines</p>
 					</div>
 				</div>
-			</section>
 
-			<!-- 4. Certifications -->
-			<section id="certifications" class="section" aria-labelledby="certs-title">
-				<p class="eyebrow" data-reveal>Credentials</p>
-				<h2 id="certs-title" data-reveal>Certifications &amp; Badges</h2>
-
-				<div>
-					<div class="cert" data-reveal>
-						<img src="/ibm-badge.png" alt="IBM Software Engineering Essentials" width="56" height="56" loading="lazy"
-							decoding="async" />
-						<div>
-							<h3>Software Engineering Essentials</h3>
-							<p>Issued by Coursera • Authorized by IBM</p>
-							<a class="link" href="https://www.credly.com/badges/347c1c30-ed44-4840-9341-b821bca692ca"
-								target="_blank" rel="noopener noreferrer">Verify Credential &rarr;</a>
-						</div>
-					</div>
-
-					<div class="cert" data-reveal>
-						<img src="/ibm-design-thinking.png" alt="Enterprise Design Thinking Practitioner" width="56" height="56" loading="lazy"
-							decoding="async" />
-						<div>
-							<h3>Enterprise Design Thinking Practitioner</h3>
-							<p>Issued &amp; Authorized by IBM</p>
-							<a class="link" href="https://www.credly.com/badges/d2b5d673-d8ef-4491-8128-67a268434bb0"
-								target="_blank" rel="noopener noreferrer">Verify Credential &rarr;</a>
-						</div>
-					</div>
-				</div>
-			</section>
-
-			<!-- 5. Contact & Footer -->
-			<section id="contact" class="contact" data-reveal aria-labelledby="contact-title">
-				<p class="eyebrow">Get in Touch</p>
-				<h2 id="contact-title">Let's build something great together.</h2>
-				<p class="contact__lead">
-					Open to any software development role, from full-time positions to contract and project-based work.
+				<p class="rail__bio">
+					Full-stack engineer with 5+ years of experience. I build web and
+					mobile apps from start to finish, and I use AI with code review and
+					tests to ship fast and safe.
 				</p>
-				<div class="contact__actions">
-					<a class="btn btn--on-dark" href="mailto:peteeldrichtaruc.dev@gmail.com">
-						peteeldrichtaruc.dev@gmail.com
-					</a>
-					<a class="btn btn--on-dark-outline" href="https://github.com/peteeldrichtaruc-dev" target="_blank" rel="noopener noreferrer">
-						<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" /></svg>
-						GitHub
-					</a>
-					<a class="btn btn--on-dark-outline" href="https://www.linkedin.com/in/pete-eldrich-taruc-5bb5a8457" target="_blank" rel="noopener noreferrer">
-						<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>
-						LinkedIn
-					</a>
+
+				<!-- Quick Links -->
+				<ul class="contact-links">
+					<li>
+						<a
+							href="mailto:peteeldrichtaruc.dev@gmail.com"
+							aria-label="Email peteeldrichtaruc.dev@gmail.com"
+						>
+							<svg
+								fill="none"
+								stroke="currentColor"
+								viewBox="0 0 24 24"
+								aria-hidden="true"
+							>
+								<path
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="2"
+									d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+								/>
+							</svg>
+							Email
+						</a>
+					</li>
+					<li>
+						<a
+							href="https://github.com/peteeldrichtaruc-dev"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+								<path
+									d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+								/>
+							</svg>
+							GitHub
+						</a>
+					</li>
+					<li>
+						<a
+							href="https://www.linkedin.com/in/pete-eldrich-taruc-5bb5a8457"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+								<path
+									d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+								/>
+							</svg>
+							LinkedIn
+						</a>
+					</li>
+				</ul>
+
+				<!-- Section Navigation -->
+				<nav class="nav" aria-label="Sections">
+					<a href="#projects" aria-current="location">01. Projects</a>
+					<a href="#experience">02. Experience</a>
+					<a href="#techStack">03. Tech Stack</a>
+					<a href="#certifications">04. Certifications</a>
+					<a href="#contact">05. Contact</a>
+				</nav>
+
+				<!-- CTA Buttons -->
+				<div class="rail__cta">
+					<a
+						class="btn btn--primary"
+						href="/resume/Pete Eldrich Taruc Resume.pdf"
+						target="_blank"
+						rel="noopener noreferrer"
+						>View Resume</a
+					>
+					<a class="btn btn--ghost" href="#contact">Get in Touch</a>
 				</div>
-			</section>
+			</aside>
 
-			<footer class="footer">
-				© 2016-<span id="current-year">2026</span> Pete Eldrich Taruc.
-			</footer>
+			<!-- RIGHT COLUMN: Main content stream -->
+			<main class="stream" id="main">
+				<!-- 1. Featured Projects -->
+				<section id="projects" class="hero" aria-labelledby="projects-title">
+					<p class="eyebrow" data-reveal>Portfolio</p>
+					<h2 id="projects-title" data-reveal>Featured Projects</h2>
 
-		</main>
-	</div>
+					<div class="projects">
+						<!-- Gooditems -->
+						<article class="project" data-reveal>
+							<div class="project__shot">
+								<img
+									src="/screenshots/gooditems/Gooditems-landing.png"
+									alt="Gooditems marketplace home page"
+									width="1887"
+									height="877"
+									loading="lazy"
+									decoding="async"
+								/>
+							</div>
+							<p class="project__note">
+								Live demo with AI-generated sample stalls and products, shown
+								with AI-made illustrations. Payments run in the PayMongo
+								sandbox, so no real money is taken.
+							</p>
+							<div class="project__head">
+								<h3>Gooditems</h3>
+								<span class="tag">Web Application</span>
+							</div>
+							<p class="project__role">
+								<strong>Creator &amp; Developer</strong> &middot; Personal
+								project, designed and built solo from start to finish.
+							</p>
+							<p class="project__desc">
+								An online weekend market for independent Filipino stalls, each
+								one checked before it opens. Shoppers fill one basket from many
+								stalls and pay once, by GCash, Maya, card or cash on delivery,
+								while sellers get simple tools to run their own stall.
+							</p>
+							<ul class="chips">
+								<li class="chip">Laravel</li>
+								<li class="chip">Vue</li>
+								<li class="chip">Inertia.js</li>
+								<li class="chip">TypeScript</li>
+								<li class="chip">Tailwind CSS</li>
+								<li class="chip">MySQL</li>
+								<li class="chip">PayMongo</li>
+								<li class="chip">Docker</li>
+							</ul>
+							<div class="project__links">
+								<a
+									class="link"
+									href="https://gooditems.13-210-156-87.sslip.io"
+									target="_blank"
+									rel="noopener noreferrer"
+									>Try the live demo &rarr;</a
+								>
+								<a
+									class="link"
+									href="https://github.com/peteeldrichtaruc-dev/gooditems"
+									target="_blank"
+									rel="noopener noreferrer"
+									>View on GitHub &rarr;</a
+								>
+							</div>
+						</article>
 
-	<!-- Scroll to Top Button -->
-	<button id="scrollToTopBtn" class="to-top" type="button" aria-label="Scroll to top">
-		<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"
-			aria-hidden="true">
-			<path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
-		</svg>
-	</button>
+						<!-- Arkila -->
+						<article class="project" data-reveal>
+							<div class="project__shot">
+								<img
+									src="/screenshots/arkila/Arkila-landing.png"
+									alt="Arkila Platform Screenshot"
+									loading="lazy"
+									decoding="async"
+								/>
+							</div>
+							<p class="project__note">
+								Live demo with AI-generated rental shops and vehicles. Shop
+								images are stock photos, and the motorcycle and car images are
+								AI-generated.
+							</p>
+							<div class="project__head">
+								<h3>Arkila</h3>
+								<span class="tag">Web Application</span>
+							</div>
+							<p class="project__role">
+								<strong>Creator &amp; Developer</strong> &middot; Personal
+								project, designed and built solo from start to finish.
+							</p>
+							<p class="project__desc">
+								A vehicle rental directory connecting tourists directly with
+								verified local shops that also comes up with permanent listing
+								one-time vehicle slot purchases. Zero commission, direct owner
+								contact.
+							</p>
+							<ul class="chips">
+								<li class="chip">WordPress</li>
+								<li class="chip">Tailwind CSS</li>
+								<li class="chip">MariaDB</li>
+								<li class="chip">Docker</li>
+								<li class="chip">AI Integrations</li>
+								<li class="chip">Twilio</li>
+								<li class="chip">PayMongo</li>
+								<li class="chip">Make</li>
+							</ul>
+							<div class="project__links">
+								<a
+									class="link"
+									href="https://arkila.3-107-136-175.sslip.io"
+									target="_blank"
+									rel="noopener noreferrer"
+									>Try the live demo &rarr;</a
+								>
+							</div>
+						</article>
 
-	<script type="module" src="/src/main.js"></script>
+						<!-- Booknice -->
+						<article class="project" data-reveal>
+							<div class="project__shot">
+								<img
+									src="/screenshots/booknice/Booknice-landing.png"
+									alt="Booknice Platform Screenshot"
+									loading="lazy"
+									decoding="async"
+								/>
+							</div>
+							<div class="project__phones">
+								<img
+									src="/screenshots/booknice/Booknice-app-library.png"
+									alt="Booknice Android app: the reader's library"
+									loading="lazy"
+									decoding="async"
+								/>
+								<img
+									src="/screenshots/booknice/Booknice-app-reader.png"
+									alt="Booknice Android app: reading a book"
+									loading="lazy"
+									decoding="async"
+								/>
+							</div>
+							<p class="project__note">
+								Live demo with AI-generated sample books. Payments run in Stripe
+								test mode, so no real money is taken. Accounts are created
+								without email verification.
+							</p>
+							<div class="project__head">
+								<h3>Booknice</h3>
+								<span class="tag">Web &amp; Mobile Application</span>
+							</div>
+							<p class="project__role">
+								<strong>Creator &amp; Developer</strong> &middot; Personal
+								project, designed and built solo from start to finish.
+							</p>
+							<p class="project__desc">
+								A self-publishing platform for authors where they can upload a
+								manuscript, get EPUB and PDF built and reviewed by staff, and
+								sell it directly. Readers can view the book with a free
+								in-browser sample and keep every purchase in their own library.
+								The platform also provides free ISBN from a pool managed by
+								staff and an Android app that lets readers keep their library
+								for offline reading, while authors and editors follow their
+								books, earnings and review queue with push notifications.
+							</p>
+							<ul class="chips">
+								<li class="chip">Spring Boot</li>
+								<li class="chip">Angular</li>
+								<li class="chip">React Native</li>
+								<li class="chip">Expo</li>
+								<li class="chip">TypeScript</li>
+								<li class="chip">PostgreSQL</li>
+								<li class="chip">Docker</li>
+								<li class="chip">Tailwind CSS</li>
+								<li class="chip">Firebase</li>
+								<li class="chip">Playwright</li>
+							</ul>
+							<div class="project__links">
+								<a
+									class="link"
+									href="https://booknice.13-210-61-110.sslip.io"
+									target="_blank"
+									rel="noopener noreferrer"
+									>Try the live demo &rarr;</a
+								>
+							</div>
+						</article>
 
-	<!-- Scripts -->
-	<script>
-		(function () {
-			var root = document.documentElement;
-			var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+						<!-- QuoteWorx -->
+						<article class="project" data-reveal>
+							<div class="project__shot">
+								<img
+									src="/screenshots/quoteworx/QuoteWorx-landing.png"
+									alt="QuoteWorx Platform Screenshot"
+									loading="lazy"
+									decoding="async"
+								/>
+							</div>
+							<div class="project__head">
+								<h3>QuoteWorx</h3>
+								<span class="tag">Web &amp; Mobile Application</span>
+							</div>
+							<p class="project__role">
+								<strong>Web Developer</strong> &middot; Built the web app from
+								end-to-end with the given wireframes.
+							</p>
+							<p class="project__desc">
+								A streamlined web dashboard and mobile application helping sales
+								teams generate quotes, manage client information, and receive
+								instant notifications.
+							</p>
+							<ul class="chips">
+								<li class="chip">Laravel</li>
+								<li class="chip">Vue</li>
+								<li class="chip">Tailwind CSS</li>
+								<li class="chip">MySQL</li>
+							</ul>
+							<a
+								class="link"
+								href="https://www.quoteworx.com"
+								target="_blank"
+								rel="noopener noreferrer"
+								>Visit Website &rarr;</a
+							>
+						</article>
 
-			// Year auto-update
-			var yearSpan = document.getElementById('current-year');
-			if (yearSpan) yearSpan.textContent = new Date().getFullYear();
+						<!-- Bookd -->
+						<article class="project" data-reveal>
+							<div class="project__shot">
+								<img
+									src="/screenshots/bookd/Bookd-landing.png"
+									alt="Bookd App Screenshot"
+									loading="lazy"
+									decoding="async"
+								/>
+							</div>
+							<div class="project__head">
+								<h3>Bookd</h3>
+								<span class="tag">Web Application</span>
+							</div>
+							<p class="project__role">
+								<strong>Frontend Contributor</strong> &middot; Built interactive
+								frontend views and integrated REST APIs to handle real-time data
+								updates.
+							</p>
+							<p class="project__desc">
+								An online schedule management platform enabling clients and
+								businesses to manage appointments, operational calendars, and
+								client bookings seamlessly.
+							</p>
+							<ul class="chips">
+								<li class="chip">CodeIgniter</li>
+								<li class="chip">Angular.js</li>
+								<li class="chip">Bootstrap</li>
+								<li class="chip">MySQL</li>
+							</ul>
+							<a
+								class="link"
+								href="https://www.bookd.online"
+								target="_blank"
+								rel="noopener noreferrer"
+								>Visit Website &rarr;</a
+							>
+						</article>
+					</div>
+				</section>
 
-			// Scroll to top
-			var toTop = document.getElementById('scrollToTopBtn');
-			var ticking = false;
-			function syncToTop() {
-				toTop.classList.toggle('is-visible', window.scrollY > 300);
-				ticking = false;
-			}
-			window.addEventListener('scroll', function () {
-				if (!ticking) { ticking = true; window.requestAnimationFrame(syncToTop); }
-			}, { passive: true });
-			syncToTop();
-			toTop.addEventListener('click', function () {
-				window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-			});
+				<!-- 2. Professional Experience -->
+				<section
+					id="experience"
+					class="section"
+					aria-labelledby="experience-title"
+				>
+					<p class="eyebrow" data-reveal>Career Timeline</p>
+					<h2 id="experience-title" data-reveal>Work Experience</h2>
 
-			// Dark / Light theme toggle
-			var themeBtn = document.getElementById('themeToggleBtn');
-			var themeMeta = document.querySelector('meta[name="theme-color"]');
-			function syncTheme() {
-				var isDark = root.classList.contains('dark');
-				themeBtn.setAttribute('aria-pressed', String(isDark));
-				if (themeMeta) themeMeta.setAttribute('content', isDark ? '#121B27' : '#FFFFFF');
-			}
-			syncTheme();
-			themeBtn.addEventListener('click', function () {
-				var goDark = !root.classList.contains('dark');
-				root.classList.toggle('dark', goDark);
-				try { localStorage.setItem('color-theme', goDark ? 'dark' : 'light'); } catch (e) { }
-				syncTheme();
-			});
+					<ol class="timeline">
+						<!-- eFox Solutions Inc. -->
+						<li class="job" data-reveal>
+							<div class="job__date">Mar 2024 – Jul 2026</div>
+							<div class="job__body">
+								<h3>
+									Full Stack Developer
+									<span class="job__co">at eFox Solutions Inc.</span>
+								</h3>
+								<ul>
+									<li>
+										Maintained and improved internal web applications for core
+										business operations.
+									</li>
+									<li>
+										Developed, deployed, and maintained WordPress applications
+										for business clients.
+									</li>
+									<li>
+										Hardened cPanel hosting for client WordPress sites using
+										security plugins and correct file permissions, and set up a
+										standard deployment process that stopped recurring random
+										site breakage.
+									</li>
+								</ul>
+							</div>
+						</li>
 
-			// Scroll reveal
-			var revealEls = document.querySelectorAll('[data-reveal]');
-			if (!('IntersectionObserver' in window) || reduceMotion.matches) {
-				revealEls.forEach(function (el) { el.classList.add('is-revealed'); });
-			} else {
-				var revealObserver = new IntersectionObserver(function (entries) {
-					var step = 0;
-					entries.forEach(function (entry) {
-						var el = entry.target;
-						// Already scrolled past (e.g. reload mid-page): show without animating
-						if (!entry.isIntersecting && entry.boundingClientRect.top < 0) {
-							el.style.transitionDelay = '0ms';
-							el.classList.add('is-revealed');
-							revealObserver.unobserve(el);
-							return;
+						<!-- Questronix Corporation -->
+						<li class="job" data-reveal>
+							<div class="job__date">Sep 2022 – Mar 2024</div>
+							<div class="job__body">
+								<h3>
+									Full Stack Developer
+									<span class="job__co">at Questronix Corporation</span>
+								</h3>
+								<ul>
+									<li>
+										Diagnosed and fixed bugs in internal web applications.
+									</li>
+									<li>
+										Developed new features for both internal and external web
+										applications.
+									</li>
+									<li>
+										Collaborated with the tech lead and other software engineers
+										developing internal SaaS applications.
+									</li>
+								</ul>
+							</div>
+						</li>
+
+						<!-- LPM Software -->
+						<li class="job" data-reveal>
+							<div class="job__date">Nov 2021 – Jul 2022</div>
+							<div class="job__body">
+								<h3>
+									Web Developer <span class="job__co">at LPM Software</span>
+								</h3>
+								<ul>
+									<li>
+										Rebuilt an existing web application on a new framework,
+										learning the framework on the job.
+									</li>
+									<li>
+										Collaborated with other developers and performed code
+										reviews.
+									</li>
+								</ul>
+							</div>
+						</li>
+
+						<!-- T22 Media LLC -->
+						<li class="job" data-reveal>
+							<div class="job__date">Mar 2020 – Oct 2020</div>
+							<div class="job__body">
+								<h3>
+									Web Developer <span class="job__co">at T22 Media LLC</span>
+								</h3>
+								<ul>
+									<li>Developed web application from frontend to backend.</li>
+									<li>
+										Collaborated with other developers on developing more
+										features.
+									</li>
+								</ul>
+							</div>
+						</li>
+
+						<!-- Cloud Sea Media Group -->
+						<li class="job" data-reveal>
+							<div class="job__date">Sep 2016 – Aug 2017</div>
+							<div class="job__body">
+								<h3>
+									Frontend Developer
+									<span class="job__co">at Cloud Sea Media Group</span>
+								</h3>
+								<ul>
+									<li>Developed features on the frontend side.</li>
+									<li>
+										Collaborated with other developers following best practices
+										and maintaining high standards.
+									</li>
+								</ul>
+							</div>
+						</li>
+
+						<!-- Winged Media -->
+						<li class="job" data-reveal>
+							<div class="job__date">Sep 2016 – Nov 2016</div>
+							<div class="job__body">
+								<h3>
+									Junior Web Developer
+									<span class="job__co">at Winged Media</span>
+								</h3>
+								<ul>
+									<li>Developed features on existing web applications.</li>
+								</ul>
+							</div>
+						</li>
+					</ol>
+				</section>
+
+				<!-- 3. Technical Stack & Capabilities -->
+				<section id="techStack" class="section" aria-labelledby="stack-title">
+					<p class="eyebrow" data-reveal>Capabilities</p>
+					<h2 id="stack-title" data-reveal>Technical Stack</h2>
+
+					<div class="stack">
+						<!-- Backend Architecture -->
+						<div class="stack__row" data-reveal>
+							<h3>Backend &amp; APIs</h3>
+							<ul class="chips">
+								<li class="chip">PHP</li>
+								<li class="chip">Java</li>
+								<li class="chip">Laravel</li>
+								<li class="chip">CodeIgniter</li>
+								<li class="chip">Spring Boot</li>
+								<li class="chip">Express JS</li>
+								<li class="chip">MySQL</li>
+								<li class="chip">PostgreSQL</li>
+								<li class="chip">Redis</li>
+								<li class="chip">WordPress</li>
+							</ul>
+						</div>
+
+						<!-- Frontend Development -->
+						<div class="stack__row" data-reveal>
+							<h3>Frontend &amp; UI</h3>
+							<ul class="chips">
+								<li class="chip">Vue</li>
+								<li class="chip">React</li>
+								<li class="chip">React Native</li>
+								<li class="chip">Expo</li>
+								<li class="chip">Angular</li>
+								<li class="chip">Inertia.js</li>
+								<li class="chip">TypeScript</li>
+								<li class="chip">Tailwind CSS</li>
+								<li class="chip">Vite</li>
+								<li class="chip">NPM</li>
+								<li class="chip">JavaScript</li>
+								<li class="chip">jQuery</li>
+								<li class="chip">Bootstrap</li>
+								<li class="chip">Vuetify</li>
+								<li class="chip">SEO</li>
+							</ul>
+						</div>
+
+						<!-- DevOps & Cloud Deployment -->
+						<div class="stack__row" data-reveal>
+							<h3>DevOps &amp; Cloud</h3>
+							<ul class="chips">
+								<li class="chip">Docker</li>
+								<li class="chip">AWS</li>
+								<li class="chip">Cloudflare</li>
+								<li class="chip">DigitalOcean</li>
+								<li class="chip">Nginx</li>
+								<li class="chip">Apache</li>
+								<li class="chip">Linux</li>
+								<li class="chip">cPanel</li>
+								<li class="chip">phpMyAdmin</li>
+								<li class="chip">Github Actions</li>
+								<li class="chip">CI/CD</li>
+							</ul>
+						</div>
+
+						<!-- Workflow, AI & Engineering Practices -->
+						<div class="stack__row" data-reveal>
+							<h3>Workflow, AI &amp; Practices</h3>
+							<ul class="chips">
+								<li class="chip">Code Review</li>
+								<li class="chip">Refactoring</li>
+								<li class="chip">Defensive Programming</li>
+								<li class="chip">Gemini</li>
+								<li class="chip">ChatGPT</li>
+								<li class="chip">Claude</li>
+								<li class="chip">Git</li>
+								<li class="chip">GitHub</li>
+								<li class="chip">GitLab</li>
+								<li class="chip">Postman</li>
+								<li class="chip">JSON</li>
+							</ul>
+						</div>
+					</div>
+				</section>
+
+				<!-- 4. Certifications -->
+				<section
+					id="certifications"
+					class="section"
+					aria-labelledby="certs-title"
+				>
+					<p class="eyebrow" data-reveal>Credentials</p>
+					<h2 id="certs-title" data-reveal>Certifications &amp; Badges</h2>
+
+					<div>
+						<div class="cert" data-reveal>
+							<img
+								src="/ibm-badge.png"
+								alt="IBM Software Engineering Essentials"
+								width="56"
+								height="56"
+								loading="lazy"
+								decoding="async"
+							/>
+							<div>
+								<h3>Software Engineering Essentials</h3>
+								<p>Issued by Coursera • Authorized by IBM</p>
+								<a
+									class="link"
+									href="https://www.credly.com/badges/347c1c30-ed44-4840-9341-b821bca692ca"
+									target="_blank"
+									rel="noopener noreferrer"
+									>Verify Credential &rarr;</a
+								>
+							</div>
+						</div>
+
+						<div class="cert" data-reveal>
+							<img
+								src="/ibm-design-thinking.png"
+								alt="Enterprise Design Thinking Practitioner"
+								width="56"
+								height="56"
+								loading="lazy"
+								decoding="async"
+							/>
+							<div>
+								<h3>Enterprise Design Thinking Practitioner</h3>
+								<p>Issued &amp; Authorized by IBM</p>
+								<a
+									class="link"
+									href="https://www.credly.com/badges/d2b5d673-d8ef-4491-8128-67a268434bb0"
+									target="_blank"
+									rel="noopener noreferrer"
+									>Verify Credential &rarr;</a
+								>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<!-- 5. Contact & Footer -->
+				<section
+					id="contact"
+					class="contact"
+					data-reveal
+					aria-labelledby="contact-title"
+				>
+					<p class="eyebrow">Get in Touch</p>
+					<h2 id="contact-title">Let's build something great together.</h2>
+					<p class="contact__lead">
+						Open to any software development role, from full-time positions to
+						contract and project-based work.
+					</p>
+					<div class="contact__actions">
+						<a
+							class="btn btn--on-dark"
+							href="mailto:peteeldrichtaruc.dev@gmail.com"
+						>
+							peteeldrichtaruc.dev@gmail.com
+						</a>
+						<a
+							class="btn btn--on-dark-outline"
+							href="https://github.com/peteeldrichtaruc-dev"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+								<path
+									d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+								/>
+							</svg>
+							GitHub
+						</a>
+						<a
+							class="btn btn--on-dark-outline"
+							href="https://www.linkedin.com/in/pete-eldrich-taruc-5bb5a8457"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+								<path
+									d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+								/>
+							</svg>
+							LinkedIn
+						</a>
+					</div>
+				</section>
+
+				<footer class="footer">
+					© 2016-<span id="current-year">2026</span> Pete Eldrich Taruc.
+				</footer>
+			</main>
+		</div>
+
+		<!-- Scroll to Top Button -->
+		<button
+			id="scrollToTopBtn"
+			class="to-top"
+			type="button"
+			aria-label="Scroll to top"
+		>
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				fill="none"
+				viewBox="0 0 24 24"
+				stroke-width="2.5"
+				stroke="currentColor"
+				aria-hidden="true"
+			>
+				<path
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					d="M4.5 15.75l7.5-7.5 7.5 7.5"
+				/>
+			</svg>
+		</button>
+
+		<script type="module" src="/src/main.js"></script>
+
+		<!-- Scripts -->
+		<script>
+			(function () {
+				var root = document.documentElement;
+				var reduceMotion = window.matchMedia(
+					"(prefers-reduced-motion: reduce)",
+				);
+
+				// Year auto-update
+				var yearSpan = document.getElementById("current-year");
+				if (yearSpan) yearSpan.textContent = new Date().getFullYear();
+
+				// Scroll to top
+				var toTop = document.getElementById("scrollToTopBtn");
+				var ticking = false;
+				function syncToTop() {
+					toTop.classList.toggle("is-visible", window.scrollY > 300);
+					ticking = false;
+				}
+				window.addEventListener(
+					"scroll",
+					function () {
+						if (!ticking) {
+							ticking = true;
+							window.requestAnimationFrame(syncToTop);
 						}
-						if (!entry.isIntersecting) return;
-						// Stagger only items that appear in the same pass
-						el.style.transitionDelay = Math.min(step, 4) * 90 + 'ms';
-						step++;
-						el.classList.add('is-revealed');
-						revealObserver.unobserve(el);
+					},
+					{ passive: true },
+				);
+				syncToTop();
+				toTop.addEventListener("click", function () {
+					window.scrollTo({
+						top: 0,
+						behavior: reduceMotion.matches ? "auto" : "smooth",
 					});
-				}, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-				revealEls.forEach(function (el) { revealObserver.observe(el); });
-			}
-
-			// Scroll-spy for the section navigation
-			var links = {};
-			document.querySelectorAll('.nav a[href^="#"]').forEach(function (a) {
-				links[a.getAttribute('href').slice(1)] = a;
-			});
-			var ids = Object.keys(links).filter(function (id) { return document.getElementById(id); });
-			var spyTicking = false;
-			function setActive(id) {
-				ids.forEach(function (i) {
-					if (i === id) links[i].setAttribute('aria-current', 'location');
-					else links[i].removeAttribute('aria-current');
 				});
-			}
-			function syncSpy() {
-				spyTicking = false;
-				var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-				if (atBottom) { setActive(ids[ids.length - 1]); return; }
-				// Active section = last one whose top has passed 35% of the viewport
-				var line = window.innerHeight * 0.35;
-				var current = ids[0];
-				ids.forEach(function (id) {
-					if (document.getElementById(id).getBoundingClientRect().top <= line) current = id;
-				});
-				setActive(current);
-			}
-			window.addEventListener('scroll', function () {
-				if (!spyTicking) { spyTicking = true; window.requestAnimationFrame(syncSpy); }
-			}, { passive: true });
-			window.addEventListener('resize', syncSpy);
-			syncSpy();
-		})();
-	</script>
-</body>
 
+				// Dark / Light theme toggle
+				var themeBtn = document.getElementById("themeToggleBtn");
+				var themeMeta = document.querySelector('meta[name="theme-color"]');
+				function syncTheme() {
+					var isDark = root.classList.contains("dark");
+					themeBtn.setAttribute("aria-pressed", String(isDark));
+					if (themeMeta)
+						themeMeta.setAttribute("content", isDark ? "#121B27" : "#FFFFFF");
+				}
+				syncTheme();
+				themeBtn.addEventListener("click", function () {
+					var goDark = !root.classList.contains("dark");
+					root.classList.toggle("dark", goDark);
+					try {
+						localStorage.setItem("color-theme", goDark ? "dark" : "light");
+					} catch (e) {}
+					syncTheme();
+				});
+
+				// Scroll reveal
+				var revealEls = document.querySelectorAll("[data-reveal]");
+				if (!("IntersectionObserver" in window) || reduceMotion.matches) {
+					revealEls.forEach(function (el) {
+						el.classList.add("is-revealed");
+					});
+				} else {
+					var revealObserver = new IntersectionObserver(
+						function (entries) {
+							var step = 0;
+							entries.forEach(function (entry) {
+								var el = entry.target;
+								// Already scrolled past (e.g. reload mid-page): show without animating
+								if (!entry.isIntersecting && entry.boundingClientRect.top < 0) {
+									el.style.transitionDelay = "0ms";
+									el.classList.add("is-revealed");
+									revealObserver.unobserve(el);
+									return;
+								}
+								if (!entry.isIntersecting) return;
+								// Stagger only items that appear in the same pass
+								el.style.transitionDelay = Math.min(step, 4) * 90 + "ms";
+								step++;
+								el.classList.add("is-revealed");
+								revealObserver.unobserve(el);
+							});
+						},
+						{ threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+					);
+					revealEls.forEach(function (el) {
+						revealObserver.observe(el);
+					});
+				}
+
+				// Scroll-spy for the section navigation
+				var links = {};
+				document.querySelectorAll('.nav a[href^="#"]').forEach(function (a) {
+					links[a.getAttribute("href").slice(1)] = a;
+				});
+				var ids = Object.keys(links).filter(function (id) {
+					return document.getElementById(id);
+				});
+				var spyTicking = false;
+				function setActive(id) {
+					ids.forEach(function (i) {
+						if (i === id) links[i].setAttribute("aria-current", "location");
+						else links[i].removeAttribute("aria-current");
+					});
+				}
+				function syncSpy() {
+					spyTicking = false;
+					var atBottom =
+						window.innerHeight + window.scrollY >=
+						document.documentElement.scrollHeight - 4;
+					if (atBottom) {
+						setActive(ids[ids.length - 1]);
+						return;
+					}
+					// Active section = last one whose top has passed 35% of the viewport
+					var line = window.innerHeight * 0.35;
+					var current = ids[0];
+					ids.forEach(function (id) {
+						if (document.getElementById(id).getBoundingClientRect().top <= line)
+							current = id;
+					});
+					setActive(current);
+				}
+				window.addEventListener(
+					"scroll",
+					function () {
+						if (!spyTicking) {
+							spyTicking = true;
+							window.requestAnimationFrame(syncSpy);
+						}
+					},
+					{ passive: true },
+				);
+				window.addEventListener("resize", syncSpy);
+				syncSpy();
+			})();
+		</script>
+	</body>
 </html>
