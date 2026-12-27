@@ -264,9 +264,7 @@ html.dark .icon-moon {
     width: 4.5rem;
     height: 4.5rem;
     border-radius: 8px;
-    object-fit: cover;
-    background: var(--surface);
-    border: 1px solid var(--line-strong);
+    object-fit: contain;
 }
 
 .identity h1 {
