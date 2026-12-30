@@ -40,7 +40,7 @@ html.dark {
     --surface: #1A2636;
     --ink: #EAF0F4;
     --ink-2: #C4CFD9;
-    --muted: #93A3B2;
+    --muted: #6B7C8A;
     --line: #263649;
     --line-strong: #34485E;
 
@@ -51,11 +51,11 @@ html.dark {
 
     --inverse-bg: #1A2A3D;
     --inverse-ink: #EAF0F4;
-    --inverse-muted: #A9B8C6;
+    --inverse-muted: #8E9EAC;
     --inverse-line: #2A3F57;
     --on-dark-accent: #4FD1C4;
     --on-dark-accent-hover: #7FE0D6;
-    --on-dark-eyebrow: #7FE0D6;
+    --on-dark-eyebrow: #6B7C8A;
     --on-dark-ink: #04201D;
 
     --shot-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 18px 36px -22px rgba(0, 0, 0, .8);
@@ -176,6 +176,14 @@ a {
     }
 }
 
+/* The section nav already draws the divider on small screens */
+@media (max-width: 1023px) {
+    .rail {
+        padding-bottom: 0;
+        border-bottom: 0;
+    }
+}
+
 .rail__top {
     display: flex;
     align-items: center;
@@ -267,7 +275,7 @@ html.dark .icon-moon {
     object-fit: contain;
 }
 
-.identity h1 {
+.identity__name {
     margin: 0;
     font-family: var(--font-display);
     font-size: 1.5rem;
@@ -428,10 +436,14 @@ html.dark .icon-moon {
 @media (min-width: 1024px) {
     .rail__cta {
         grid-template-columns: 1fr;
-        margin-top: auto;
-        padding-top: 1.5rem;
-        border-top: 1px solid var(--line);
+        /* don't let the flex column squeeze the buttons on short screens */
+        flex-shrink: 0;
     }
+}
+
+.rail__cta .btn {
+    padding-inline: .5rem;
+    white-space: nowrap;
 }
 
 .btn {
@@ -495,7 +507,6 @@ html.dark .icon-moon {
 }
 
 .section {
-    content-visibility: auto;
     contain-intrinsic-size: auto 40rem;
 }
 
@@ -519,47 +530,51 @@ html.dark .icon-moon {
 }
 
 /* Hero */
-.hero {
-    margin-top: 0;
-    padding-top: 0;
-    border-top: 0;
-}
-
-.hero .eyebrow {
-    margin-bottom: 1.25rem;
-}
-
-.stream .hero h2 {
+.hero h1 {
     margin: 0;
-    max-width: 14ch;
-    font-size: clamp(2.6rem, 6.4vw, 4.5rem);
+    max-width: 20ch;
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 4.8vw, 3.5rem);
     font-weight: 700;
-    line-height: 1;
-    letter-spacing: -.04em;
+    line-height: 1.05;
+    letter-spacing: -.035em;
+    color: var(--ink);
+    text-wrap: balance;
+}
+
+.hero h1 span {
+    white-space: nowrap;
 }
 
 .hero__lead {
-    margin: 2rem 0 0;
+    margin: 1.5rem 0 0;
     max-width: 38rem;
     font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
     line-height: 1.7;
     color: var(--ink-2);
 }
 
+.hero__lead strong {
+    font-weight: 600;
+    color: var(--accent-ink);
+}
+
+/* Featured projects sit under the hero */
+.showcase {
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--line);
+}
+
 @media (prefers-reduced-motion: no-preference) {
 
-    .hero .eyebrow,
-    .stream .hero h2,
+    .hero h1,
     .hero__lead {
         animation: rise .8s cubic-bezier(.2, .7, .2, 1) both;
     }
 
-    .stream .hero h2 {
-        animation-delay: .06s;
-    }
-
     .hero__lead {
-        animation-delay: .14s;
+        animation-delay: .1s;
     }
 }
 
@@ -575,12 +590,6 @@ html.dark .icon-moon {
    no-JS, reduced-motion and print always show everything. */
 @media (prefers-reduced-motion: no-preference) {
     html.js [data-reveal] {
-        opacity: 0;
-        transform: translateY(18px);
-        transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1);
-    }
-
-    html.js [data-reveal].is-revealed {
         opacity: 1;
         transform: none;
     }
@@ -594,11 +603,15 @@ html.dark .icon-moon {
     }
 }
 
-/* Experience timeline: dates are the left axis */
-.hero .projects {
-    margin-top: 3.5rem;
+/* Safety: ensure every reveal element is visible by default regardless of
+   observer timing or reduced-motion state. This prevents content from
+   rendering blank on load or when IntersectionObserver is unavailable. */
+[data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
 }
 
+/* Experience timeline: dates are the left axis */
 .timeline {
     margin: 0;
     padding: 0;
@@ -673,6 +686,14 @@ html.dark .icon-moon {
     color: var(--muted);
 }
 
+.job__stack {
+    margin: .5rem 0 0;
+    font-size: .875rem;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: .01em;
+}
+
 .job ul {
     margin: .875rem 0 0;
     padding: 0 0 0 1.1rem;
@@ -694,6 +715,107 @@ html.dark .icon-moon {
 .projects {
     display: grid;
     gap: 4.5rem;
+}
+
+/* Compact 2-column grid for the older/contributor projects */
+.more-projects {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+}
+
+@media (min-width: 640px) {
+    .more-projects {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2.5rem;
+    }
+}
+
+.more-projects__title {
+    margin: 3rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -.015em;
+    color: var(--ink);
+}
+
+.more-projects__title + .more-projects {
+    margin-top: 1.5rem;
+}
+
+/* Compact cards: tighter rhythm and a fixed-height, cropped hero so
+   every card matches the visual weight of the featured ones */
+.project--compact {
+    gap: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.project--compact .project__shot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface);
+}
+
+.project--compact .project__shot img {
+    width: 100%;
+    height: 11rem;
+    max-width: none;
+    object-fit: cover;
+}
+
+.project--compact .project__head {
+    margin-top: 1rem;
+}
+
+.project--compact .project__role,
+.project--compact .project__desc {
+    margin-top: .5rem;
+    font-size: .9375rem;
+    line-height: 1.6;
+}
+
+.project--compact .project__desc {
+    margin-top: .375rem;
+}
+
+.project--compact .chips {
+    margin-top: .75rem;
+}
+
+.project--compact .project__links {
+    margin-top: auto;
+    padding-top: .875rem;
+}
+
+/* Decorative arrow inside the GitHub "More Projects" card thumbnail */
+.more-gh {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: var(--line-strong);
+    color: var(--ink-2);
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+@media (min-width: 640px) {
+    .project--compact .project__shot img {
+        height: 10rem;
+    }
+
+    .project--compact .project__shot > .more-gh {
+        width: 3rem;
+        height: 3rem;
+        font-size: 1.375rem;
+    }
 }
 
 /* Screenshots render at their natural aspect ratio: nothing is cropped or zoomed */
@@ -748,6 +870,50 @@ html.dark .icon-moon {
     font-size: .8125rem;
     line-height: 1.5;
     color: var(--muted);
+}
+
+/* Subtle demo info badge (replaces low-contrast grey disclaimers) */
+.demo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .175rem .65rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+    cursor: help;
+}
+
+.demo-badge:hover {
+    border-color: var(--line-strong);
+    color: var(--ink-2);
+}
+
+/* Subtle status badge for projects with no external link (e.g. private apps) */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .175rem .65rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font-size: .75rem;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+    cursor: help;
+}
+
+.status-badge:hover {
+    border-color: var(--line-strong);
+    color: var(--accent-ink);
 }
 
 .project__head {
@@ -824,7 +990,8 @@ html.dark .icon-moon {
 .project__links {
     display: flex;
     flex-wrap: wrap;
-    gap: .25rem 1.5rem;
+    gap: .5rem 1rem;
+    margin: 1rem 0 0;
 }
 
 .link:hover {
