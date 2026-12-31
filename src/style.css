@@ -793,16 +793,31 @@ html.dark .icon-moon {
 }
 
 /* Decorative arrow inside the GitHub "More Projects" card thumbnail */
+.project__shot:has(.more-gh) {
+    border: 1px dashed var(--line);
+    background: color-mix(in srgb, var(--surface) 75%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 11rem;
+}
+
+@media (min-width: 640px) {
+    .project__shot:has(.more-gh) {
+        height: 10rem;
+    }
+}
+
 .more-gh {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 3.5rem;
-    height: 3.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
     border-radius: 50%;
     background: var(--line-strong);
     color: var(--ink-2);
-    font-size: 1.5rem;
+    font-size: 1rem;
     line-height: 1;
 }
 
@@ -812,9 +827,9 @@ html.dark .icon-moon {
     }
 
     .project--compact .project__shot > .more-gh {
-        width: 3rem;
-        height: 3rem;
-        font-size: 1.375rem;
+        width: 2rem;
+        height: 2rem;
+        font-size: 0.875rem;
     }
 }
 
