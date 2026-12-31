@@ -863,6 +863,12 @@ html.dark .icon-moon {
         justify-content: center;
         padding-right: 0;
     }
+
+    /* Keep the right-aligned tooltip inside the viewport on narrow screens */
+    .tooltip {
+        right: 0;
+        max-width: min(280px, calc(100vw - 2rem));
+    }
 }
 
 .project__note {
@@ -889,9 +895,72 @@ html.dark .icon-moon {
     cursor: help;
 }
 
-.demo-badge:hover {
-    border-color: var(--line-strong);
+.demo-badge:hover,
+.tooltip-trigger:hover,
+.tooltip-trigger:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* Wrapper sizes itself to the trigger so the tooltip anchors to it */
+.tooltip-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Tooltip panel */
+.tooltip {
+    position: absolute;
+    z-index: 50;
+    right: 0;
+    bottom: calc(100% + 8px);
+    width: max-content;
+    max-width: 280px;
+    padding: .75rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    box-shadow: var(--shot-shadow);
     color: var(--ink-2);
+    font-size: .875rem;
+    line-height: 1.6;
+    opacity: 0;
+    transform: translateY(4px) scale(.96);
+    transform-origin: bottom right;
+    pointer-events: none;
+    transition: opacity .15s ease, transform .15s ease;
+    display: none;
+}
+
+.tooltip-trigger:hover + .tooltip,
+.tooltip-trigger:focus-visible + .tooltip,
+.tooltip-trigger[aria-expanded="true"] + .tooltip {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+    display: block;
+}
+
+.tooltip::before {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    right: 12px;
+    border-width: 6px 6px 0 6px;
+    border-style: solid;
+    border-color: var(--line-strong) transparent transparent transparent;
+}
+
+.tooltip::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    right: 13px;
+    border-width: 5px 5px 0 5px;
+    border-style: solid;
+    border-color: var(--surface) transparent transparent transparent;
 }
 
 /* Subtle status badge for projects with no external link (e.g. private apps) */
@@ -923,6 +992,7 @@ html.dark .icon-moon {
     justify-content: space-between;
     gap: .5rem 1rem;
     margin-top: 1.5rem;
+    position: relative;
 }
 
 .project h3 {

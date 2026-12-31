@@ -488,11 +488,20 @@
 							<div class="project__head">
 								<h3>Gooditems</h3>
 								<span class="tag">Web Application</span>
-								<span
-									class="demo-badge"
-									title="Live demo uses AI-generated sample stalls and products; payments run in the PayMongo sandbox."
-									>ⓘ Demo Info</span
-								>
+								<span class="tooltip-wrap">
+									<button
+										class="demo-badge tooltip-trigger"
+										aria-expanded="false"
+										aria-describedby="tooltip-gooditems"
+									>
+										ⓘ Demo Info
+									</button>
+									<div id="tooltip-gooditems" class="tooltip" role="tooltip">
+										Live demo uses AI-generated sample stalls and products
+										with AI-made illustrations. Payments run in PayMongo
+										sandbox, so no real money is taken.
+									</div>
+								</span>
 							</div>
 							<p class="project__role">Solo Developer</p>
 							<p class="project__desc">
@@ -552,11 +561,20 @@
 							<div class="project__head">
 								<h3>Booknice</h3>
 								<span class="tag">Web &amp; Mobile Application</span>
-								<span
-									class="demo-badge"
-									title="Live demo uses AI-generated sample books; payments run in Stripe test mode."
-									>ⓘ Demo Info</span
-								>
+								<span class="tooltip-wrap">
+									<button
+										class="demo-badge tooltip-trigger"
+										aria-expanded="false"
+										aria-describedby="tooltip-booknice"
+									>
+										ⓘ Demo Info
+									</button>
+									<div id="tooltip-booknice" class="tooltip" role="tooltip">
+										Live demo uses AI-generated sample books. Payments run in
+										Stripe test mode, so no real money is taken. Accounts are
+										created without email verification.
+									</div>
+								</span>
 							</div>
 							<p class="project__role">Solo Developer</p>
 							<p class="project__desc">
@@ -598,11 +616,20 @@
 							<div class="project__head">
 								<h3>Arkila</h3>
 								<span class="tag">Web Application</span>
-								<span
-									class="demo-badge"
-									title="Live demo uses AI-generated rental shops and vehicles."
-									>ⓘ Demo Info</span
-								>
+								<span class="tooltip-wrap">
+									<button
+										class="demo-badge tooltip-trigger"
+										aria-expanded="false"
+										aria-describedby="tooltip-arkila"
+									>
+										ⓘ Demo Info
+									</button>
+									<div id="tooltip-arkila" class="tooltip" role="tooltip">
+										Live demo uses AI-generated rental shops and vehicles.
+										Shop images are stock photos, and motorcycle/car images
+										are AI-generated.
+									</div>
+								</span>
 							</div>
 							<p class="project__role">Solo Developer</p>
 							<p class="project__desc">
@@ -698,9 +725,9 @@
 							</div>
 						</article>
 
-						<!-- More Projects on GitHub -->
+						<!-- Explore GitHub -->
 						<article class="project project--compact" data-reveal>
-							<div class="project__shot" style="min-height:10rem;display:flex;align-items:center;justify-content:center;">
+							<div class="project__shot">
 								<span class="more-gh">→</span>
 							</div>
 							<div class="project__head">
@@ -1052,6 +1079,29 @@
 				);
 				window.addEventListener("resize", syncSpy);
 				syncSpy();
+
+				// Tooltip toggle for demo badges
+				document.querySelectorAll('.tooltip-trigger').forEach(function (btn) {
+					btn.addEventListener('click', function (e) {
+						e.stopPropagation();
+						var expanded = btn.getAttribute('aria-expanded') === 'true';
+						btn.setAttribute('aria-expanded', String(!expanded));
+					});
+				});
+				document.addEventListener('click', function (e) {
+					if (!e.target.closest('.tooltip-trigger')) {
+						document.querySelectorAll('.tooltip-trigger').forEach(function (btn) {
+							btn.setAttribute('aria-expanded', 'false');
+						});
+					}
+				});
+				document.addEventListener('keydown', function (e) {
+					if (e.key === 'Escape') {
+						document.querySelectorAll('.tooltip-trigger').forEach(function (btn) {
+							btn.setAttribute('aria-expanded', 'false');
+						});
+					}
+				});
 			})();
 		</script>
 	</body>
